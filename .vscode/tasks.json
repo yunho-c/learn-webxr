@@ -1,0 +1,46 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Tailscale Serve HTTPS",
+      "type": "shell",
+      "command": "tailscale serve https / .",
+      "problemMatcher": [],
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Tailscale Serve Current File",
+      "type": "shell",
+      "command": "tailscale serve ${file}",
+      "problemMatcher": [],
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Tailscale Serve Port",
+      "type": "shell",
+      "command": "tailscale serve http://localhost:${input:port}",
+      "problemMatcher": [],
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "port",
+      "type": "promptString",
+      "description": "Enter the port number to serve",
+      "default": "3000"
+    }
+  ]
+}
